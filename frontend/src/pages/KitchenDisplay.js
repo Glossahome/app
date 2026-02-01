@@ -117,13 +117,13 @@ const KitchenDisplay = () => {
   return (
     <div className="h-screen w-screen bg-black text-white overflow-hidden flex flex-col">
       {/* Header */}
-      <div className="h-20 bg-muted border-b-2 border-border flex items-center justify-between px-6">
+      <div className="h-20 bg-muted border-b-2 border-border flex items-center justify-between px-6 relative z-50">
         <div className="flex items-center gap-4">
           <Button
             variant="ghost"
             size="icon"
             onClick={() => navigate('/tables')}
-            className="text-foreground"
+            className="text-foreground relative z-50"
             data-testid="back-btn"
           >
             <ArrowLeft className="h-6 w-6" />
