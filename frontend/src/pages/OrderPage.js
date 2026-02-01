@@ -195,7 +195,7 @@ const OrderPage = () => {
 
       <div className="flex-1 flex overflow-hidden">
         <div className="flex-1 flex flex-col">
-          <Tabs value={selectedCategory?.id} className="flex flex-col h-full">
+          <Tabs value={selectedCategory?.id || ""} className="flex flex-col h-full">
             <ScrollArea className="border-b border-border">
               <TabsList className="w-full justify-start bg-transparent p-0 h-auto">
                 <div className="flex px-2 py-2 gap-2">
