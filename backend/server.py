@@ -485,7 +485,7 @@ async def initialize_data():
     # Create tables (25 tables)
     existing_tables = await db.tables.count_documents({})
     if existing_tables == 0:
-        tables = [{" id": str(uuid.uuid4()), "number": i, "status": "free", "current_order_id": None} for i in range(1, 26)]
+        tables = [{"id": str(uuid.uuid4()), "number": i, "status": "free", "current_order_id": None} for i in range(1, 26)]
         await db.tables.insert_many(tables)
     
     # Create default waiter
