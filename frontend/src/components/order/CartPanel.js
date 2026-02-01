@@ -92,7 +92,7 @@ const CartPanel = ({ cart, onUpdateQuantity, onRemove, onSubmit, loading }) => {
           <span className="text-primary" data-testid="total-amount">{calculateTotal().toFixed(2)}€</span>
         </div>
         <Button
-          className="w-full h-14 text-lg font-semibold bg-primary hover:bg-primary/90"
+          className="w-full h-14 text-lg font-semibold bg-primary hover:bg-primary/90 relative z-50"
           onClick={onSubmit}
           disabled={loading || cart.length === 0}
           data-testid="submit-order-btn"
