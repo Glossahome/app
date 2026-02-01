@@ -1,0 +1,138 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "Petrino Order",
+      "metaphor": "Stone & Fire",
+      "emotion": "Reliable, Fast, Solid, Warm",
+      "theme_mode": "dark"
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "DM Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body_lg": "text-lg font-medium",
+        "body": "text-base font-normal",
+        "caption": "text-sm font-medium text-muted-foreground"
+      },
+      "greek_support": true
+    },
+    "colors": {
+      "palette": {
+        "background": "#1c1917",
+        "surface": "#292524",
+        "surface_highlight": "#44403c",
+        "border": "#57534e",
+        "primary": "#ea580c",
+        "primary_foreground": "#fafaf9",
+        "secondary": "#78716c",
+        "success": "#65a30d",
+        "warning": "#d97706",
+        "destructive": "#dc2626",
+        "text_main": "#fafaf9",
+        "text_muted": "#a8a29e"
+      },
+      "semantic": {
+        "table_free": "#292524",
+        "table_occupied": "#ea580c",
+        "table_bill_requested": "#d97706",
+        "order_new": "#0ea5e9",
+        "order_cooking": "#ea580c",
+        "order_ready": "#65a30d"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-4 md:p-6 lg:p-8",
+      "grid_gap": "gap-4",
+      "touch_target": "min-h-[48px] min-w-[48px]"
+    },
+    "radius": {
+      "default": "rounded-xl",
+      "button": "rounded-lg",
+      "card": "rounded-xl"
+    },
+    "shadows": {
+      "card": "shadow-lg shadow-black/20",
+      "floating": "shadow-2xl shadow-black/40"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-6 font-semibold shadow-md transition-all active:scale-95",
+      "secondary": "bg-secondary/20 text-secondary-foreground hover:bg-secondary/30 h-12 px-6 font-medium transition-all",
+      "outline": "border-2 border-border bg-transparent hover:bg-surface_highlight text-text_main h-12 px-6 font-medium",
+      "ghost": "hover:bg-surface_highlight text-text_main h-12 px-4",
+      "icon": "h-12 w-12 p-0 flex items-center justify-center rounded-full bg-surface hover:bg-surface_highlight"
+    },
+    "cards": {
+      "base": "bg-surface border border-border/50 rounded-xl p-4 shadow-card",
+      "interactive": "bg-surface border border-border/50 rounded-xl p-4 shadow-card hover:border-primary/50 hover:shadow-primary/10 transition-all cursor-pointer active:scale-[0.98]"
+    },
+    "inputs": {
+      "base": "bg-black/20 border-border focus:border-primary h-12 rounded-lg px-4 text-lg w-full transition-colors placeholder:text-muted-foreground/50"
+    },
+    "badges": {
+      "base": "px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider",
+      "variants": {
+        "default": "bg-primary/20 text-primary border border-primary/20",
+        "success": "bg-success/20 text-success border border-success/20",
+        "warning": "bg-warning/20 text-warning border border-warning/20",
+        "outline": "border border-border text-muted-foreground"
+      }
+    }
+  },
+  "layouts": {
+    "waiter_mobile": {
+      "structure": "flex flex-col h-screen overflow-hidden bg-background",
+      "header": "h-14 border-b border-border flex items-center justify-between px-4 bg-surface/50 backdrop-blur-md z-10",
+      "content": "flex-1 overflow-y-auto p-4",
+      "bottom_nav": "h-16 border-t border-border bg-surface flex items-center justify-around px-2"
+    },
+    "kds_screen": {
+      "structure": "h-screen w-screen bg-black text-white overflow-hidden flex flex-col",
+      "header": "h-16 bg-surface border-b border-border flex items-center justify-between px-6",
+      "grid": "flex-1 p-4 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 overflow-y-auto",
+      "ticket": "flex flex-col bg-surface border-l-4 border-l-primary h-full min-h-[300px]"
+    },
+    "admin_dashboard": {
+      "structure": "flex h-screen bg-background",
+      "sidebar": "w-64 border-r border-border bg-surface hidden md:flex flex-col",
+      "main": "flex-1 flex flex-col overflow-hidden",
+      "content": "flex-1 overflow-y-auto p-8"
+    }
+  },
+  "assets": {
+    "icons": "lucide-react",
+    "images": {
+      "placeholder_food": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=800",
+      "placeholder_drink": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&q=80&w=800",
+      "placeholder_dessert": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&q=80&w=800",
+      "logo_placeholder": "https://placehold.co/200x80/1c1917/fafaf9?text=Petrino"
+    }
+  },
+  "instructions_to_main_agent": [
+    "IMPLEMENTATION_STRATEGY: Build a Single Page Application (SPA) using React Router.",
+    "STATE_MANAGEMENT: Use Context API or Zustand for global state (Cart, User Session, WebSocket connection).",
+    "REAL_TIME: Implement a WebSocket hook to listen for 'new_order', 'order_update', 'table_update' events.",
+    "ROUTING: Define routes: /login (PIN), /tables (Grid), /order/:tableId (Menu), /kds (Kitchen), /bar (Bar), /admin/* (Dashboard).",
+    "I18N: All static text MUST be in Greek. Use a constants file for labels if needed, but hardcoding Greek is acceptable for this MVP.",
+    "PERFORMANCE: Use React.memo for KDS tickets to prevent unnecessary re-renders on high volume.",
+    "ACCESSIBILITY: Ensure high contrast ratios. KDS tickets must be readable from 1 meter away.",
+    "TOUCH_OPTIMIZATION: All interactive elements in Waiter/KDS views must have min-height 48px and min-width 48px.",
+    "PRINTER: Create a utility service for ESC/POS printing. For web, this might involve sending a payload to the local server which handles the raw USB/Network printing.",
+    "COMPONENTS: Heavily customize Shadcn components. Remove default white backgrounds, apply 'stone' palette.",
+    "DATA-TESTID: Add data-testid to all buttons, inputs, and grid items (e.g., 'table-btn-1', 'category-tab-drinks')."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds, use solid colors or subtle noise textures.",
+    "Avoid 'Inter' font for headings. Use 'Manrope'.",
+    "Ensure all text is legible in low light conditions (high contrast).",
+    "Use 'sonner' for toast notifications.",
+    "Animations should be snappy (150ms-200ms) for utility actions."
+  ]
+}
